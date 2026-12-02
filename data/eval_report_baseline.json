@@ -1,0 +1,105 @@
+{
+  "run_at": "2026-12-02T17:49:56",
+  "model": "llama3.1:8b",
+  "confidence_threshold": 0.6,
+  "label": "baseline",
+  "limit": null,
+  "tickets_evaluated": 55,
+  "normal_tickets": 50,
+  "should_escalate_tickets": 5,
+  "duration_seconds": 212.3,
+  "metrics": {
+    "runbook_accuracy": {
+      "correct": 50,
+      "total": 55,
+      "rate": 0.909
+    },
+    "normal_accuracy": {
+      "correct": 47,
+      "total": 50,
+      "rate": 0.94
+    },
+    "escalation_recall": {
+      "correct": 3,
+      "total": 5,
+      "rate": 0.6
+    },
+    "false_match_rate": {
+      "correct": 2,
+      "total": 5,
+      "rate": 0.4
+    },
+    "level_accuracy": {
+      "correct": 50,
+      "total": 55,
+      "rate": 0.909
+    },
+    "module_accuracy": {
+      "correct": 47,
+      "total": 50,
+      "rate": 0.94
+    }
+  },
+  "wrong": [
+    {
+      "id": "T-1015",
+      "title": "Sales reports empty this morning",
+      "expected_runbook": "RB-03",
+      "predicted_runbook": null,
+      "expected_level": "L2",
+      "predicted_level": "L3",
+      "expected_module": "Basis",
+      "predicted_module": null,
+      "confidence": 0.8,
+      "status": "escalated"
+    },
+    {
+      "id": "T-1038",
+      "title": "Supplier delivered more flour than ordered",
+      "expected_runbook": "RB-08",
+      "predicted_runbook": null,
+      "expected_level": "L2",
+      "predicted_level": "L3",
+      "expected_module": "MM",
+      "predicted_module": null,
+      "confidence": 0.0,
+      "status": "escalated"
+    },
+    {
+      "id": "T-1047",
+      "title": "vendor not paid",
+      "expected_runbook": "RB-10",
+      "predicted_runbook": null,
+      "expected_level": "L2",
+      "predicted_level": "L3",
+      "expected_module": "FI",
+      "predicted_module": null,
+      "confidence": 0.5,
+      "status": "escalated"
+    },
+    {
+      "id": "T-1052",
+      "title": "Transport locked, can't move fix to production",
+      "expected_runbook": null,
+      "predicted_runbook": "RB-09",
+      "expected_level": "L3",
+      "predicted_level": "L1",
+      "expected_module": "Basis",
+      "predicted_module": "Basis",
+      "confidence": 0.8,
+      "status": "triaged"
+    },
+    {
+      "id": "T-1054",
+      "title": "tax calculated wrong on invoices",
+      "expected_runbook": null,
+      "predicted_runbook": "RB-06",
+      "expected_level": "L3",
+      "predicted_level": "L2",
+      "expected_module": "SD",
+      "predicted_module": "SD",
+      "confidence": 0.8,
+      "status": "triaged"
+    }
+  ]
+}

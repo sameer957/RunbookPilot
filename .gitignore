@@ -1,0 +1,7 @@
+backend/triage.db
+backend/triage_debug.log
+backend/venv/
+__pycache__/
+.env
+node_modules/
+.DS_Store

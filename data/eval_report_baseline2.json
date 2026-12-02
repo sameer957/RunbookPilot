@@ -1,0 +1,153 @@
+{
+  "run_at": "2026-12-02T18:06:13",
+  "model": "llama3.1:8b",
+  "confidence_threshold": 0.6,
+  "label": "baseline2",
+  "limit": null,
+  "tickets_evaluated": 70,
+  "normal_tickets": 50,
+  "should_escalate_tickets": 20,
+  "duration_seconds": 311.4,
+  "metrics": {
+    "runbook_accuracy": {
+      "correct": 61,
+      "total": 70,
+      "rate": 0.871
+    },
+    "normal_accuracy": {
+      "correct": 47,
+      "total": 50,
+      "rate": 0.94
+    },
+    "escalation_recall": {
+      "correct": 14,
+      "total": 20,
+      "rate": 0.7
+    },
+    "false_match_rate": {
+      "correct": 6,
+      "total": 20,
+      "rate": 0.3
+    },
+    "level_accuracy": {
+      "correct": 61,
+      "total": 70,
+      "rate": 0.871
+    },
+    "module_accuracy": {
+      "correct": 47,
+      "total": 50,
+      "rate": 0.94
+    }
+  },
+  "wrong": [
+    {
+      "id": "T-1015",
+      "title": "Sales reports empty this morning",
+      "expected_runbook": "RB-03",
+      "predicted_runbook": null,
+      "expected_level": "L2",
+      "predicted_level": "L3",
+      "expected_module": "Basis",
+      "predicted_module": null,
+      "confidence": 0.8,
+      "status": "escalated"
+    },
+    {
+      "id": "T-1038",
+      "title": "Supplier delivered more flour than ordered",
+      "expected_runbook": "RB-08",
+      "predicted_runbook": null,
+      "expected_level": "L2",
+      "predicted_level": "L3",
+      "expected_module": "MM",
+      "predicted_module": null,
+      "confidence": 0.0,
+      "status": "escalated"
+    },
+    {
+      "id": "T-1047",
+      "title": "vendor not paid",
+      "expected_runbook": "RB-10",
+      "predicted_runbook": null,
+      "expected_level": "L2",
+      "predicted_level": "L3",
+      "expected_module": "FI",
+      "predicted_module": null,
+      "confidence": 0.5,
+      "status": "escalated"
+    },
+    {
+      "id": "T-1052",
+      "title": "Transport locked, can't move fix to production",
+      "expected_runbook": null,
+      "predicted_runbook": "RB-09",
+      "expected_level": "L3",
+      "predicted_level": "L1",
+      "expected_module": "Basis",
+      "predicted_module": "Basis",
+      "confidence": 0.8,
+      "status": "triaged"
+    },
+    {
+      "id": "T-1054",
+      "title": "tax calculated wrong on invoices",
+      "expected_runbook": null,
+      "predicted_runbook": "RB-06",
+      "expected_level": "L3",
+      "predicted_level": "L2",
+      "expected_module": "SD",
+      "predicted_module": "SD",
+      "confidence": 0.8,
+      "status": "triaged"
+    },
+    {
+      "id": "T-1062",
+      "title": "Web shop orders not arriving",
+      "expected_runbook": null,
+      "predicted_runbook": "RB-05",
+      "expected_level": "L3",
+      "predicted_level": "L2",
+      "expected_module": "Integration",
+      "predicted_module": "Integration",
+      "confidence": 0.8,
+      "status": "triaged"
+    },
+    {
+      "id": "T-1066",
+      "title": "timesheet locked for october",
+      "expected_runbook": null,
+      "predicted_runbook": "RB-07",
+      "expected_level": "L3",
+      "predicted_level": "L1",
+      "expected_module": "HR",
+      "predicted_module": "FI",
+      "confidence": 0.8,
+      "status": "triaged"
+    },
+    {
+      "id": "T-1069",
+      "title": "Payroll test run shows zero net pay",
+      "expected_runbook": null,
+      "predicted_runbook": "RB-10",
+      "expected_level": "L3",
+      "predicted_level": "L2",
+      "expected_module": "HR",
+      "predicted_module": "FI",
+      "confidence": 0.8,
+      "status": "triaged"
+    },
+    {
+      "id": "T-1070",
+      "title": "bank statement upload rejected",
+      "expected_runbook": null,
+      "predicted_runbook": "RB-10",
+      "expected_level": "L3",
+      "predicted_level": "L2",
+      "expected_module": "FI",
+      "predicted_module": "FI",
+      "confidence": 0.8,
+      "status": "triaged"
+    }
+  ]
+}
