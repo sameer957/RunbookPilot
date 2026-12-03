@@ -81,6 +81,10 @@ def main() -> None:
             "predicted_module": modules.get(r.runbook_id) if r.runbook_id else None,
             "confidence": r.confidence,
             "status": r.status,
+            # Why the agent decided what it did, to make wrong answers easy to diagnose.
+            "matched_symptom": r.matched_symptom,
+            "out_of_scope_reason": r.out_of_scope_reason,
+            "verifier_reason": r.verifier_reason,
         }
         row["runbook_ok"] = row["predicted_runbook"] == row["expected_runbook"]
         row["level_ok"] = row["predicted_level"] == row["expected_level"]
@@ -112,7 +116,8 @@ def main() -> None:
     }
 
     keep = ("id", "title", "expected_runbook", "predicted_runbook", "expected_level",
-            "predicted_level", "expected_module", "predicted_module", "confidence", "status")
+            "predicted_level", "expected_module", "predicted_module", "confidence", "status",
+            "matched_symptom", "out_of_scope_reason", "verifier_reason")
     wrong = [{k: r[k] for k in keep} for r in results if not (r["runbook_ok"] and r["level_ok"])]
 
     report = {
