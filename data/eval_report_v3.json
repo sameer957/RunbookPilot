@@ -1,0 +1,90 @@
+{
+  "run_at": "2026-12-03T10:17:12",
+  "model": "llama3.1:8b",
+  "confidence_threshold": 0.6,
+  "label": "v3",
+  "limit": null,
+  "tickets_evaluated": 70,
+  "normal_tickets": 50,
+  "should_escalate_tickets": 20,
+  "duration_seconds": 1807.5,
+  "metrics": {
+    "runbook_accuracy": {
+      "correct": 67,
+      "total": 70,
+      "rate": 0.957
+    },
+    "normal_accuracy": {
+      "correct": 47,
+      "total": 50,
+      "rate": 0.94
+    },
+    "escalation_recall": {
+      "correct": 20,
+      "total": 20,
+      "rate": 1.0
+    },
+    "false_match_rate": {
+      "correct": 0,
+      "total": 20,
+      "rate": 0.0
+    },
+    "level_accuracy": {
+      "correct": 67,
+      "total": 70,
+      "rate": 0.957
+    },
+    "module_accuracy": {
+      "correct": 47,
+      "total": 50,
+      "rate": 0.94
+    }
+  },
+  "wrong": [
+    {
+      "id": "T-1010",
+      "title": "Can't display vendor master after role change",
+      "expected_runbook": "RB-02",
+      "predicted_runbook": null,
+      "expected_level": "L1",
+      "predicted_level": "L3",
+      "expected_module": "Basis",
+      "predicted_module": null,
+      "confidence": 0.0,
+      "status": "escalated",
+      "matched_symptom": null,
+      "out_of_scope_reason": "The ticket's main problem is about missing authorization after a role change, but it does not mention the specific object or error message. The runbooks do not cover this scenario.",
+      "verifier_reason": null
+    },
+    {
+      "id": "T-1033",
+      "title": "Late November invoices won't post",
+      "expected_runbook": "RB-07",
+      "predicted_runbook": null,
+      "expected_level": "L1",
+      "predicted_level": "L3",
+      "expected_module": "FI",
+      "predicted_module": null,
+      "confidence": 0.0,
+      "status": "escalated",
+      "matched_symptom": null,
+      "out_of_scope_reason": "The problem is about reopening the posting period for a specific day, which doesn't match any of the runbooks. The closest one (RB-07) covers the symptom 'posting period closed', but it's not about reopening the period or asking to open it again.",
+      "verifier_reason": null
+    },
+    {
+      "id": "T-1038",
+      "title": "Supplier delivered more flour than ordered",
+      "expected_runbook": "RB-08",
+      "predicted_runbook": null,
+      "expected_level": "L2",
+      "predicted_level": "L3",
+      "expected_module": "MM",
+      "predicted_module": null,
+      "confidence": 0.8,
+      "status": "escalated",
+      "matched_symptom": "MIGO error",
+      "out_of_scope_reason": null,
+      "verifier_reason": "The runbook entry specifically addresses over-delivery errors on goods receipt, but this ticket's issue is about the receiving guy trying to book in more than was ordered."
+    }
+  ]
+}
