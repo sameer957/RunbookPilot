@@ -52,9 +52,17 @@ class AuditOut(BaseModel):
     created_at: datetime
 
 
+class RunbookOut(BaseModel):
+    id: str
+    title: str
+    module: Optional[str] = None
+    level: Optional[str] = None
+
+
 class StatsOut(BaseModel):
     total_tickets: int
     by_status: Dict[str, int]
+    by_customer: Dict[str, int]
     auto_triaged_pct: Optional[float]  # Of AI-processed tickets, % matched to a runbook.
     escalation_pct: Optional[float]  # Of AI-processed tickets, % with no runbook match.
     approval_rate: Optional[float]  # approved / (approved + rejected), as a %.

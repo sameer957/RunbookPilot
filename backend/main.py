@@ -1,14 +1,16 @@
+import re
 from typing import List, Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from database import Base, engine, get_db
 from models import AuditLog, Feedback, Ticket
-from schemas import ApproveIn, AuditOut, EscalateIn, RejectIn, StatsOut, TicketOut
-from triage import OllamaUnavailable, load_runbook, runbook_ids
+from schemas import ApproveIn, AuditOut, EscalateIn, RejectIn, RunbookOut, StatsOut, TicketOut
+from triage import OllamaUnavailable, load_runbook, runbook_ids, runbook_sections
 from workflow import InvalidTransition, apply_triage, change_status, log_action
 
 # Create tables if missing, so the API starts cleanly even before the seed script has run.
@@ -17,6 +19,14 @@ Base.metadata.create_all(bind=engine)
 MINUTES_SAVED_PER_RESOLVED_TICKET = 15
 
 app = FastAPI()
+
+# The React dev server runs on another port, so the browser needs CORS permission to call us.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.exception_handler(InvalidTransition)
@@ -123,6 +133,23 @@ def escalate(ticket_id: str, body: Optional[EscalateIn] = None, db: Session = De
     return ticket
 
 
+@app.get("/runbooks", response_model=List[RunbookOut])
+def list_runbooks():
+    """Runbook entries (id, title, module, level), parsed from data/runbook.md."""
+    entries = []
+    for rb_id, section in runbook_sections(load_runbook()).items():
+        # Heading: "## RB-01 User account locked"; next line: "Module: Basis | Level: L1".
+        title = section.splitlines()[0].split(rb_id, 1)[1].strip()
+        meta = re.search(r"Module:\s*([^|\n]+?)\s*\|\s*Level:\s*(L[123])", section)
+        entries.append(RunbookOut(
+            id=rb_id,
+            title=title,
+            module=meta.group(1) if meta else None,
+            level=meta.group(2) if meta else None,
+        ))
+    return sorted(entries, key=lambda e: e.id)
+
+
 @app.get("/audit", response_model=List[AuditOut])
 def list_audit(ticket_id: Optional[str] = None, limit: int = 100, db: Session = Depends(get_db)):
     """Audit trail, newest first."""
@@ -137,6 +164,7 @@ def list_audit(ticket_id: Optional[str] = None, limit: int = 100, db: Session = 
 def stats(db: Session = Depends(get_db)):
     by_status = dict(db.query(Ticket.status, func.count()).group_by(Ticket.status).all())
     total = sum(by_status.values())
+    by_customer = dict(db.query(Ticket.customer, func.count()).group_by(Ticket.customer).all())
 
     # "Processed" = the AI has looked at it. Based on the saved prediction, not the
     # current status, so approving or rejecting a ticket doesn't change these numbers.
@@ -155,6 +183,7 @@ def stats(db: Session = Depends(get_db)):
     return StatsOut(
         total_tickets=total,
         by_status=by_status,
+        by_customer=by_customer,
         auto_triaged_pct=pct(matched, processed),
         escalation_pct=pct(processed - matched, processed),
         approval_rate=pct(approved, approved + rejected),
