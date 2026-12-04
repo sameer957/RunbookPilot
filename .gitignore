@@ -5,3 +5,7 @@ __pycache__/
 .env
 node_modules/
 .DS_Store
+
+# Local notes and tool config (kept on disk, not published)
+claude.md
+PROJECT_GUIDE.md

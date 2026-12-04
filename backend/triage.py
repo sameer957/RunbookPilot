@@ -6,7 +6,7 @@ fix is ever executed: the result is saved for a human to review and approve.
 Flow: (1) the first call proposes the closest runbook entry, or null if none is
 about the ticket's main problem; (2) a second call checks that the entry is the
 right one. The first call aims to find the match, the second to reject wrong ones:
-an 8B model can't do both well in a single call (see the tuning experiments).
+an 8B model can't do both well in a single call (see eval_report_v2.json vs v3).
 """
 import json
 import logging
